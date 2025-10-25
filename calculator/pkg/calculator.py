@@ -1,5 +1,3 @@
-
-
 # calculator.py
 
 class Calculator:
