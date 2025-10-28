@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from prompts import system_prompt
 from functions.get_files_info import schema_get_files_info
 from call_function import available_functions
+from call_function import call_function
 
 
 
@@ -57,6 +58,8 @@ def generate_content(client, messages, verbose):
     if response.function_calls:
         for function_call_part in response.function_calls:
             print(f"Calling function: {function_call_part.name}({function_call_part.args})")
+            result = call_function(function_call_part)
+
     else:
         print("Response:")
         print(response.text)
